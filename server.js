@@ -187,10 +187,17 @@ io.on('connection', (socket) => {
     });
 
     socket.on('send-message', (data) => {
+        // Server-side verification: Only panthpatelp5@gmail.com is allowed to send messages
+        if (data.email !== 'panthpatelp5@gmail.com') {
+            console.log(`[AUTH] Blocked message from unauthorized user: ${data.username} (${data.email})`);
+            return;
+        }
+
         const messageData = {
             username: socket.username || 'Anonymous',
             message: data.message,
             fileUrl: data.fileUrl || null,
+            fileUrls: data.fileUrls || [],
             fileType: data.fileType || 'text',
             fileName: data.fileName || null,
             timestamp: new Date().toLocaleTimeString()
